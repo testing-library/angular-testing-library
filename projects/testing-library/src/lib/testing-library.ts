@@ -661,7 +661,15 @@ async function waitForElementToBeRemovedWrapper<T>(
   }, options);
 }
 
-function cleanup() {
+/**
+ * Destroys every component rendered with `render`.
+ *
+ * It runs automatically after each test, unless `ATL_SKIP_AUTO_CLEANUP` is set. That hook is registered once,
+ * when this module is first evaluated: when a test runner reuses its module cache across spec files
+ * (for example Vitest with `isolate: false`), register `afterEach(() => cleanup())` in a setup file
+ * so it applies to every spec file.
+ */
+export function cleanup() {
   mountedFixtures.forEach(cleanupAtFixture);
 }
 
