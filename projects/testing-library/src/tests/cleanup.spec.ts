@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
-import { describe, test, expect } from 'vitest';
+import { TestBed } from '@angular/core/testing';
+import { describe, test, expect, vi } from 'vitest';
 import { cleanup, render } from '../public_api';
 
 @Component({
@@ -15,5 +16,15 @@ describe('cleanup', () => {
     cleanup();
 
     expect(fixture.componentRef.hostView.destroyed).toBe(true);
+  });
+
+  test('forgets a fixture that Angular destroyed on its own', async () => {
+    const { fixture } = await render(FixtureComponent);
+    TestBed.resetTestingModule();
+    const destroySpy = vi.spyOn(fixture, 'destroy');
+
+    cleanup();
+
+    expect(destroySpy).not.toHaveBeenCalled();
   });
 });

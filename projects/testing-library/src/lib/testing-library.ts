@@ -252,6 +252,9 @@ export async function render<SutType, WrapperType = SutType, Q extends Queries =
     }
 
     mountedFixtures.add(createdFixture);
+    // Angular may destroy the fixture itself (e.g. `teardown.destroyAfterEach`),
+    // forget it then so the set never keeps a destroyed test module alive
+    createdFixture.componentRef.onDestroy(() => mountedFixtures.delete(createdFixture));
 
     if (hasOnChangesHook(createdFixture.componentInstance) && Object.keys(properties).length > 0) {
       const changes = getChangesObj(null, properties);
