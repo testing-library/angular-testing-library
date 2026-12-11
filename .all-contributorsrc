@@ -520,6 +520,16 @@
       "contributions": [
         "code"
       ]
+    },
+    {
+      "login": "ValentinDEJ",
+      "name": "Valentin DEJOUE",
+      "avatar_url": "https://avatars.githubusercontent.com/u/122619698?v=4",
+      "profile": "https://github.com/ValentinDEJ",
+      "contributions": [
+        "code",
+        "bug"
+      ]
     }
   ],
   "contributorsPerLine": 7,
