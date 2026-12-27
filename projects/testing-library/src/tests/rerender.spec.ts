@@ -177,6 +177,31 @@ test('rerenders the component with updated props keeps other props when partial 
   });
 });
 
+test.each(['inputs', 'componentProperties'] as const)(
+  'rerenders the component with updated %s and resets props kept by an earlier partial update',
+  async (key) => {
+    const firstName = 'Mark';
+    const lastName = 'Peeters';
+    const { rerender } = await render(FixtureComponent, {
+      [key]: {
+        firstName,
+        lastName,
+      },
+    });
+
+    const firstName2 = 'Chris';
+    await rerender({ [key]: { firstName: firstName2 }, partialUpdate: true });
+
+    expect(screen.getByText(`${firstName2} ${lastName}`)).toBeInTheDocument();
+
+    const firstName3 = 'Tim';
+    await rerender({ [key]: { firstName: firstName3 } });
+
+    expect(screen.getByText(firstName3)).toBeInTheDocument();
+    expect(screen.queryByText(lastName)).not.toBeInTheDocument();
+  },
+);
+
 test('change detection gets not called if `detectChangesOnRender` is set to false', async () => {
   const { rerender } = await render(FixtureComponent);
   expect(screen.getByText('Sarah')).toBeInTheDocument();

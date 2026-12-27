@@ -298,7 +298,9 @@ export async function render<SutType, WrapperType = SutType, Q extends Queries =
       setComponentInputs,
       properties?.partialUpdate ?? false,
     );
-    renderedInputKeys = Object.keys(newComponentInputs);
+    renderedInputKeys = properties?.partialUpdate
+      ? [...new Set([...renderedInputKeys, ...Object.keys(newComponentInputs)])]
+      : Object.keys(newComponentInputs);
 
     const newComponentOutputs = properties?.componentOutputs ?? {};
     for (const outputKey of renderedOutputKeys) {
@@ -333,7 +335,9 @@ export async function render<SutType, WrapperType = SutType, Q extends Queries =
       setComponentProperties,
       properties?.partialUpdate ?? false,
     );
-    renderedPropKeys = Object.keys(newComponentProps);
+    renderedPropKeys = properties?.partialUpdate
+      ? [...new Set([...renderedPropKeys, ...Object.keys(newComponentProps)])]
+      : Object.keys(newComponentProps);
 
     if (hasOnChangesHook(fixture.componentInstance)) {
       fixture.componentInstance.ngOnChanges({
